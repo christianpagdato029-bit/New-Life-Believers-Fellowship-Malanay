@@ -9,99 +9,6 @@ box-sizing:border-box;}
 
 html {scroll-behavior:smooth;}
 
-.menu-toggle {
-  display: none;
-  position: relative;
-  box-sizing: border-box;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  background: transparent;
-  border: 1px solid rgba(110, 195, 255, 0.35);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.menu-toggle:hover,
-.menu-toggle:focus-visible {
-  border-color: var(--accent);
-  box-shadow: 0 0 14px rgba(110, 195, 255, 0.4);
-  outline: none;
-}
-
-.menu-toggle span {
-  position: absolute;
-  left: 11px;
-  width: 20px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 2px;
-  transition: top 0.35s ease, transform 0.35s ease, opacity 0.25s ease;
-}
-
-.menu-toggle span:nth-child(1) { top: 13px; }
-.menu-toggle span:nth-child(2) { top: 20px; }
-.menu-toggle span:nth-child(3) { top: 27px; }
-
-header.menu-open .menu-toggle span:nth-child(1) { top: 20px; transform: rotate(45deg); }
-header.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
-header.menu-open .menu-toggle span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
-
-@media (max-width: 720px) {
-  :root { --header-h: 72px; }
-
-  .brand-logo { width: 46px; height: 46px; }
-  .brand-name { letter-spacing: 2px; }
-
-  .menu-toggle { display: block; }
-
-  header nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    max-height: 0;
-    overflow: hidden;
-    visibility: hidden;
-    background: rgba(0, 0, 0, 0.97);
-    border-bottom: 1px solid rgba(110, 195, 255, 0.35);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-    transition: max-height 0.45s ease, visibility 0s linear 0.45s;
-  }
-
-  header.menu-open nav {
-    max-height: 400px;
-    visibility: visible;
-    transition: max-height 0.45s ease;
-  }
-
-  header nav ul {
-    flex-direction: column;
-    gap: 0;
-    padding: 8px 5% 20px;
-  }
-
-  header nav li {
-    border-bottom: 1px solid rgba(110, 195, 255, 0.12);
-  }
-
-  header nav li:last-child {
-    border-bottom: none;
-  }
-
-  header nav a {
-    display: block;
-    padding: 16px 0;
-    font-size: 0.9rem;
-  }
-
-  header nav a::after {
-    display: none;
-  }
-}
-
-
 header {
   position: sticky;
   top: 0;
@@ -431,3 +338,37 @@ header nav a:focus-visible::after {
   box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.9);
   scroll-margin-top: var(--header-h);
 z-index:-1;}
+
+/* ===== HAMBURGER FIX ===== */
+.menu-toggle {
+  flex: 0 0 44px;        /* bawal na siyang ma-squeeze */
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  margin-left: 12px;
+  align-self: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* gitnang-gitna na ang mga guhit kahit magbago ang laki */
+.menu-toggle span {
+  left: calc(50% - 10px);
+  width: 20px;
+}
+
+/* para ang title ang mag-shrink at hindi ang button */
+header .brand,
+header h1 {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  header {
+    padding: 12px 5%;
+  }
+
+  header h1 {
+    font-size: clamp(1rem, 5vw, 1.25rem);
+    line-height: 1.2;
+  }
+}
