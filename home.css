@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 * {padding:0;
 margin:0;
 box-sizing:border-box;}
@@ -192,4 +193,243 @@ header nav a:focus-visible::after {
    background-size: min(80vmin, 600px), 100% 100%, 100% 100%;
   box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.9);
   scroll-margin-top: var(--header-h);
+=======
+* {padding:0;
+margin:0;
+box-sizing:border-box;}
+
+:root {
+  --header-h: 84px;
+  --accent: #6ec3ff;
+}
+
+html {scroll-behavior:smooth;}
+
+.menu-toggle {
+  display: none;
+  position: relative;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(110, 195, 255, 0.35);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(110, 195, 255, 0.4);
+  outline: none;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 11px;
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: top 0.35s ease, transform 0.35s ease, opacity 0.25s ease;
+}
+
+.menu-toggle span:nth-child(1) { top: 13px; }
+.menu-toggle span:nth-child(2) { top: 20px; }
+.menu-toggle span:nth-child(3) { top: 27px; }
+
+header.menu-open .menu-toggle span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+header.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+header.menu-open .menu-toggle span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
+
+@media (max-width: 720px) {
+  :root { --header-h: 72px; }
+
+  .brand-logo { width: 46px; height: 46px; }
+  .brand-name { letter-spacing: 2px; }
+
+  .menu-toggle { display: block; }
+
+  header nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: rgba(0, 0, 0, 0.97);
+    border-bottom: 1px solid rgba(110, 195, 255, 0.35);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    transition: max-height 0.45s ease, visibility 0s linear 0.45s;
+  }
+
+  header.menu-open nav {
+    max-height: 400px;
+    visibility: visible;
+    transition: max-height 0.45s ease;
+  }
+
+  header nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 5% 20px;
+  }
+
+  header nav li {
+    border-bottom: 1px solid rgba(110, 195, 255, 0.12);
+  }
+
+  header nav li:last-child {
+    border-bottom: none;
+  }
+
+  header nav a {
+    display: block;
+    padding: 16px 0;
+    font-size: 0.9rem;
+  }
+
+  header nav a::after {
+    display: none;
+  }
+}
+
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  padding:20px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(4, 10, 16, 0.88) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(110, 195, 255, 0.75) 50%, transparent 100%);
+}
+
+
+header h1 {margin-right:auto;
+    font-size: clamp(1.25rem, 4vw, 30px);
+     font-family: 'Cinzel', serif;
+     font-weight: 700;
+  color: #f5f5f5;
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+  cursor:default;
+}
+
+header nav ul {display:flex;
+     flex-wrap: wrap;
+  gap: 28px;
+  list-style: none;
+    font-size: clamp(1rem, 2.5vw, 20px);
+}
+
+header nav a {
+  position: relative;
+  display: inline-block;
+  padding: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-decoration: none;
+  color: #9db4c6;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  transform: translateX(-50%);
+  transition: width 0.35s ease;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  color: var(--accent);
+  text-shadow: 0 0 14px rgba(110, 195, 255, 0.6);
+  outline: none;
+}
+
+header nav a:hover::after,
+header nav a:focus-visible::after {
+  width: 100%;
+}
+
+/* ===== LOGO SA TABI NG TITLE (header) ===== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  object-fit: contain;
+  /* glow na kapareho ng kulay ng logo */
+  filter: drop-shadow(0 0 8px rgba(106, 183, 245, 0.65));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.08) rotate(-4deg);
+  filter: drop-shadow(0 0 14px rgba(106, 183, 245, 0.95));
+}
+
+/* para hindi mag-extra margin ang title sa loob ng wrapper */
+.brand .logo,
+.brand h1 {
+  margin: 0;
+}
+
+/* mobile: mas maliit na logo para magkasya */
+@media (max-width: 768px) {
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+#home {min-height:100vh;
+   background-color: #000;
+  background-image:
+    url('newlife-malanay-logo.png'),
+    radial-gradient(ellipse at center, rgba(110, 195, 255, 0.16) 0%, rgba(110, 195, 255, 0) 55%),
+    radial-gradient(ellipse at center, #0b1620 0%, #05090f 55%, #000 100%);
+  background-repeat: no-repeat;
+  background-position: center;
+   background-size: min(80vmin, 600px), 100% 100%, 100% 100%;
+  box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.9);
+  scroll-margin-top: var(--header-h);
+>>>>>>> 4fbf88e (update)
 z-index:-1;}
